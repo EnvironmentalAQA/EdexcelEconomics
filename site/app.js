@@ -1,7 +1,7 @@
 
 (function(){
-const LS={get(k,d){try{const v=localStorage.getItem('edxpol:'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
-          set(k,v){try{localStorage.setItem('edxpol:'+k,JSON.stringify(v))}catch(e){}}};
+const LS={get(k,d){try{const v=localStorage.getItem('edxecon:'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+          set(k,v){try{localStorage.setItem('edxecon:'+k,JSON.stringify(v))}catch(e){}}};
 window.LS=LS;
 function renderMath(el){if(window.renderMathInElement){try{renderMathInElement(el||document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})}catch(e){}}}
 window.renderMath=renderMath;
