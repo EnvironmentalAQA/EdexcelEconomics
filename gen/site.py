@@ -451,7 +451,7 @@ def practice_page():
 
 def search_page():
     hero_ = hero("Search", "Search every practice question, quick check and real Pearson question by words in the question.")
-    body = '<input type="search" id="srch" placeholder="e.g. first past the post, Burke, Supreme Court, filibuster, realism" style="width:100%;font-size:1.1rem"><div id="res" style="display:grid;gap:8px;margin-top:12px"></div>'
+    body = '<input type="search" id="srch" placeholder="e.g. price elasticity, monopoly, fiscal policy, comparative advantage" style="width:100%;font-size:1.1rem"><div id="res" style="display:grid;gap:8px;margin-top:12px"></div>'
     return page("Search", body, 0, "search", hero_, '<script src="data.js"></script>')
 
 
