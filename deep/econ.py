@@ -104,7 +104,7 @@ DEEP = [
                  ["Definition", "A percentage of price (e.g. VAT 20%)", "A fixed amount per unit (e.g. fuel duty per litre)"],
                  ["Supply shift", "Pivots: gap widens at higher prices", "Parallel shift up by the tax"],
              ]),
-             ("model", "Evaluate the use of an indirect tax to reduce consumption of sugary drinks. [8 marks, KAA + evaluation]", 4, [
+             ("model", "Evaluate the use of an indirect tax to reduce consumption of sugary drinks. [8]", 8, [
                  "A tax raises costs; supply shifts left/up, price rises and quantity falls, moving output towards the social optimum and internalising the externality.",
                  "Revenue can be hypothecated (e.g. for school sport), further reducing external costs.",
                  "<b>Evaluation:</b> demand for sugary drinks may be price-inelastic (habit, few close substitutes), so quantity falls little while consumers bear most of the burden.",

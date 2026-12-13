@@ -156,7 +156,7 @@ NOTES = [
         "**Concentration ratio:** n-firm ratio = combined market share of the n largest firms.",
         "**Collusion:** overt (cartels such as OPEC, illegal in the UK) or tacit (price leadership). **Game theory** (prisoners’ dilemma) explains incentives to cheat on collusion.",
         "**Non-price competition:** advertising, branding, loyalty schemes, product innovation.",
-        "**Kinked demand curve** explains price rigidity.",
+        "**Price rigidity:** interdependence and the risk of a price war make firms reluctant to change prices (the kinked demand curve is not required by Edexcel).",
         "**Price wars, limit pricing and predatory pricing** as strategies."],
       ("The 4 biggest supermarkets have shares of 27 %, 15 %, 14 %, 10 %. What is the 4-firm concentration ratio?",
        ["Add: 27 + 15 + 14 + 10 = 66 %.", "4-firm CR is 66 %, so the market is an oligopoly."]),
