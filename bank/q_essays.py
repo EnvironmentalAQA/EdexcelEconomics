@@ -109,7 +109,7 @@ QUESTIONS = [
     X("X-07", "revenue-costs-profits", 10, "Assess whether a loss-making firm should shut down in the short run.",
       ["AO1: shut-down point: AR < AVC", "AO2: example", "AO3: covering variable costs contributes to fixed costs", "AO4: long run; strategic reasons; other objectives"], d=4),
     X("X-08", "oligopoly", 12, "Discuss why prices in oligopolistic markets tend to be stable.",
-      ["AO1: kinked demand curve; interdependence", "AO2: supermarkets, petrol", "AO3: rivals match price cuts but not rises", "AO4: price wars occur; collusion; theory does not explain initial price"], d=4, msfigs=[dg.kinked_demand()]),
+      ["AO1: interdependence; game theory (prisoners' dilemma)", "AO2: supermarkets, petrol", "AO3: fear that rivals will match price cuts, starting a price war; tacit collusion or price leadership keeps prices stable", "AO4: price wars occur; collusion; theory does not explain initial price"], d=4),
     X("X-09", "monopoly-contestability", 15, "Discuss the costs and benefits of monopsony power for firms, workers and consumers.",
       ["AO1: monopsony; lower wages and prices paid to suppliers", "AO2: supermarkets and farmers; NHS", "AO3: lower costs for the monopsonist; suppliers squeezed",
        "AO4: savings may be passed to consumers; long-run effects on supply; regulation"], d=4, msfigs=[dg.monopsony()]),
