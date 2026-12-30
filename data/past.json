@@ -9053,7 +9053,7 @@
     ],
     "img": "03-JUN19-01a.png",
     "size": [
-     804,
+     805,
      79
     ],
     "ctx_img": "03-JUN19-01-ctx.png",
@@ -9088,7 +9088,7 @@
     ],
     "img": "03-JUN19-01b.png",
     "size": [
-     804,
+     805,
      79
     ],
     "ctx_img": "03-JUN19-01-ctx.png",
@@ -9123,8 +9123,8 @@
     ],
     "img": "03-JUN19-01c.png",
     "size": [
-     804,
-     169
+     805,
+     172
     ],
     "ctx_img": "03-JUN19-01-ctx.png",
     "ctx_label": "Extracts and figures for Question 1",
@@ -9158,7 +9158,7 @@
     ],
     "img": "03-JUN19-01d.png",
     "size": [
-     804,
+     805,
      115
     ],
     "ctx_img": "03-JUN19-01-ctx.png",
@@ -9193,7 +9193,7 @@
     ],
     "img": "03-JUN19-01e.png",
     "size": [
-     804,
+     805,
      671
     ],
     "ctx_img": "03-JUN19-01-ctx.png",
@@ -9228,7 +9228,7 @@
     ],
     "img": "03-JUN19-02a.png",
     "size": [
-     804,
+     805,
      79
     ],
     "ctx_img": "03-JUN19-02-ctx.png",
@@ -9263,7 +9263,7 @@
     ],
     "img": "03-JUN19-02b.png",
     "size": [
-     804,
+     805,
      79
     ],
     "ctx_img": "03-JUN19-02-ctx.png",
@@ -9298,8 +9298,8 @@
     ],
     "img": "03-JUN19-02c.png",
     "size": [
-     804,
-     112
+     805,
+     115
     ],
     "ctx_img": "03-JUN19-02-ctx.png",
     "ctx_label": "Extracts and figures for Question 2",
@@ -9333,8 +9333,8 @@
     ],
     "img": "03-JUN19-02d.png",
     "size": [
-     804,
-     112
+     805,
+     115
     ],
     "ctx_img": "03-JUN19-02-ctx.png",
     "ctx_label": "Extracts and figures for Question 2",
@@ -9368,7 +9368,7 @@
     ],
     "img": "03-JUN19-02e.png",
     "size": [
-     804,
+     805,
      728
     ],
     "ctx_img": "03-JUN19-02-ctx.png",

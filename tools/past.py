@@ -187,6 +187,11 @@ def blank_answer_lines(img, page, clip, zoom):
     return img, left
 
 
+def page_shift(page):
+    """June 2019 papers are printed on a wider sheet with crop marks: the content column sits further right."""
+    return max(0, (page.rect.width - 596) / 2)
+
+
 def render(doc, regs, path, x0=X0, x1=X1, zoom=1.5, extra=None, extra_label="", nolines=False):
     """extra: booklet regions shown below the question under a banner (extra_label)."""
     if extra:
@@ -210,7 +215,8 @@ def render(doc, regs, path, x0=X0, x1=X1, zoom=1.5, extra=None, extra_label="", 
     ims = []
     for pn, ys, ye in regs:
         page = doc[pn]
-        clip = pymupdf.Rect(x0, ys, x1, min(ye, page.rect.height))
+        off = page_shift(page) if x1 == X1 else 0
+        clip = pymupdf.Rect(x0 + off, ys, x1 + off, min(ye, page.rect.height))
         pix = page.get_pixmap(clip=clip, matrix=pymupdf.Matrix(zoom, zoom), colorspace=pymupdf.csGRAY)
         im = Image.open(io.BytesIO(pix.tobytes("png")))
         if nolines:
@@ -258,7 +264,7 @@ def print_regions_qp(doc, regs, ps):
                 if m:
                     w = pymupdf.get_text_length(m.group(0), fontsize=sp["y1"] - sp["y"]) if hasattr(pymupdf, "get_text_length") else 10
                     labels.append((sp["x"], sp["y"], max(8, min(w * 0.9, 16)), sp["y1"] - sp["y"], "ocr", None))
-        out.append(printimg.region(page, PX0, PX1, ys, ye, labels, []))
+        out.append(printimg.region(page, PX0 + page_shift(page), PX1 + page_shift(page), ys, ye, labels, []))
     return out
 
 
@@ -435,6 +441,30 @@ def kind_of(paper, sec, q):
     return "dr" if q == 6 else "whole"
 
 
+def booklet_sections(doc, after):
+    """Papers from June 2025 print the extracts in a Source Booklet appended to the question paper.  Returns
+    {section letter: (start, stop)} positions in that booklet ({} for papers with the extracts inside the paper)."""
+    start = None
+    for pn in range(after, len(doc)):
+        top = " ".join(l["t"] for l in lines_of(doc[pn])[:25])
+        if re.search(r"\bSource Booklet\b", top) and re.search(r"Do not return", top):
+            start = pn
+            break
+    if start is None:
+        return {}
+    heads = []
+    for pn in range(start + 1, len(doc)):
+        for l in lines_of(doc[pn]):
+            m = re.match(r"^(?:Sources for use with )?SECTION\s+([A-D])\b", l["t"].strip())
+            if m:
+                heads.append((m.group(1), pn, l["y"]))
+    out = {}
+    for k, (sec, pn, y) in enumerate(heads):
+        stop = (heads[k + 1][1], heads[k + 1][2] - 2) if k + 1 < len(heads) else None
+        out[sec] = ((pn, y - 2), stop)
+    return out
+
+
 def main():
     crops = "--crops" in sys.argv
     pdfdata = "--pdfdata" in sys.argv
@@ -482,6 +512,7 @@ def main():
                 regs = regs[:4]
             return msl[a][0] + 1, regs
 
+        bsec = booklet_sections(doc, (end[0] if end else 1))
         qnums = []
         for l in labels:
             if l[2] not in qnums:
@@ -519,6 +550,8 @@ def main():
                     prev = [e for e in events if e[2] in ("qtot", "stot") and pos(e[0], e[1]) < allpos[idx[0]]]
                     ctx_start = (prev[-1][0], prev[-1][1] + 14) if prev else (1, 45)
                 ctx = (ctx_start, (first[0], first[1]))
+                if sec in bsec:
+                    ctx = bsec[sec]
                 groups = []
                 for L_, i0 in lets:
                     mine = [i for i in idx if labels[i][3] and labels[i][3][0] == L_]
@@ -550,7 +583,7 @@ def main():
                         item["ms_img"] = f"{item['id']}-ms.png"
                         item["ms_size"] = render(msdoc, mregs, os.path.join(IMG, item["ms_img"]), x0=25, x1=msdoc[0].rect.width - 20, zoom=1.3)
                 if pdfdata and regs:
-                    pq = [printimg.region(doc[pn], PX0, PX1, ys, ye, [], []) for pn, ys, ye in cregs]
+                    pq = [printimg.region(doc[pn], PX0 + page_shift(doc[pn]), PX1 + page_shift(doc[pn]), ys, ye, [], []) for pn, ys, ye in cregs]
                     pq += print_regions_qp(doc, regs, [{"page": st[0], "y": st[1]}])
                     pms = print_regions_ms(msdoc, mregs, qn) if mregs else []
                     with open(os.path.join(PDFDATA, item["id"] + ".json"), "w") as f:
