@@ -279,6 +279,8 @@ def dotted_blanks(page, y0, y1):
                 if re.fullmatch(r"[\s.…_·]{4,}", t) or re.fullmatch(r"\d\s*[.…_]{6,}", t) or re.fullmatch(r"\[?Extra space\]?", t, re.I) \
                         or re.fullmatch(r"(Answer|answer)\s*[=:]?\s*[.…_]{6,}", t):
                     out.append((r.x0 - 1, r.y0 - 1, r.x1 + 1, r.y1 + 1))
+    if rot is not None:          # sideways pages are mark-scheme tables: no answer lines to paint out, and their rules must stay
+        return out
     W, H = page.rect.width, page.rect.height
     for d in page.get_drawings():
         r = d["rect"]
@@ -472,6 +474,10 @@ def print_regions(doc, regs, labels, ms=False):
 MSLAB = re.compile(r"^(?:Question\s*|Q\s*|No\.?\s*)?(\d{1,2})\s*(?:\.|\(\s*[a-z]|[a-z](?:[ivx]+)?\b|\s+(?-i:[A-Z][a-z])|$)", re.I)
 
 
+INTRO = re.compile(r"Instructions to Examiners|Give due credit for alternative|Annotations available|These are the annotations|Subject.specific Marking Instructions|schedule of dates|(should|must) be (annotated|marked using)"
+                   r"|responses are alternatives|Abbreviations, annotations|following questions should", re.I)
+
+
 def parse_ms(path, qnums):
     """[(qn, page, y, label_box)] - where each question's rows start, chosen as the run of labels that best
     follows the question order (so guidance pages and numbers inside answers are skipped)."""
@@ -489,6 +495,30 @@ def parse_ms(path, qnums):
                 m = MSLAB.match(l["first"]) or MSLAB.match(l["t"])
                 if m and not re.search(r"\b(19|20)\d\d\b|marks? scheme|\bmark\b.*\bfor\b", l["t"], re.I):
                     cands.append((int(m.group(1)), pn, l["y"], l))
+    front = {pn for pn in range(min(6, len(doc))) if INTRO.search(doc[pn].get_text())}
+    real = [c for c in cands if c[1] not in front]                              # numbered examiner instructions are not answers
+    first = [c for c in real if starts_parts(doc[c[1]], c)]
+    has = {c[0] for c in first}
+    body_only = best_run(sorted(first + [c for c in real if c[0] not in has], key=lambda c: (c[1], c[2])), qnums)
+    if len(body_only) < len(qnums):
+        body_only = max(body_only, best_run(real, qnums), key=len)
+    for q in qnums[len(body_only):] if body_only else []:       # a heading in between is missing: still place the later ones
+        body_only += [c for c in first if c[0] == q and (c[1], c[2]) > (body_only[-1][1], body_only[-1][2])][:1]
+    best = best_run(cands, qnums)
+    if body_only:
+        best = body_only
+    return doc, [(qn, pn, y, number_box(doc[pn], l, qn)) for qn, pn, y, l in best]
+
+
+def starts_parts(page, c):
+    """The row reads "3 (a)" or "3 a": the top of a question, not a number inside an answer."""
+    row = " ".join(l["t"] for l in lines_of(page) if abs(l["y"] - c[2]) < 5)
+    if re.fullmatch(rf"Question\s*0?{c[0]}", c[3]["t"].strip(), re.I) or re.match(rf"No\.\s*{c[0]}\b", row):
+        return True
+    return bool(re.match(rf"(Number\s*|No\.?\s*)?{c[0]}(\s*\.?\s*(\(\s*a\s*\)|a\b|Key\b))", row))
+
+
+def best_run(cands, qnums):
     best = []
     for i, c in enumerate(cands):
         if c[0] != qnums[0]:
@@ -500,10 +530,7 @@ def parse_ms(path, qnums):
                 k += 1
         if len(seq) > len(best):
             best = seq
-    out = []
-    for qn, pn, y, l in best:
-        out.append((qn, pn, y, number_box(doc[pn], l, qn)))
-    return doc, out
+    return best
 
 
 def ms_regions(doc, start, stop):
