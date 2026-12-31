@@ -27,7 +27,7 @@ def demand_shift(right=True, cap="Figure: an increase in demand"):
 
 
 def supply_shift(left=True, cap="Figure: a decrease in supply"):
-    s1 = [(0.5, 3), (7, 9.5)] if left else [(2.5, 0.5), (9.5, 7.5)]
+    s1 = [(1, 3), (7.5, 9.5)] if left else [(2.5, 0.5), (9.5, 7.5)]
     e1 = (4, 6) if left else (6, 4)
     return D("Quantity", "Price", [("D", [(1, 9), (9, 1)], "-"), ("S", [(1.5, 1.5), (9, 9)], "-"), ("S1", s1, "--")],
              guides=[(5, 5), e1], xt={5: "Q", e1[0]: "Q1"}, yt={5: "P", e1[1]: "P1"},
@@ -48,8 +48,12 @@ def pes_lines(cap="Figure: perfectly inelastic, unit elastic and perfectly elast
     return D("Quantity", "Price", [("S (PES = 0)", [(3, 0.3), (3, 9.3)], "-"), ("S (PES = 1)", [(0.2, 0.2), (8, 8)], "-"), ("S (PES = ∞)", [(0.3, 6), (8.5, 6)], "--")], caption=cap)
 
 
-def indirect_tax(cap="Figure: a specific indirect tax"):
-    # S: y = x + 1; S+tax: y = x + 3; D: y = 10 - x
+def indirect_tax(cap="Figure: a specific indirect tax", inelastic=False):
+    # S: y = x + 1; S+tax: y = x + 3; D: y = 10 - x, or y = 14.5 - 2x when inelastic
+    if inelastic:
+        return D("Quantity", "Price", [("D", [(2.5, 9.5), (7, 0.5)], "-"), ("S", [(0.5, 1.5), (8.5, 9.5)], "-"), ("S + tax", [(0.3, 3.3), (6.5, 9.5)], "--")],
+                 guides=[(4.5, 5.5), (3.83, 6.83)], xt={3.83: "Q1", 4.5: "Qe"}, yt={4.83: "P2", 5.5: "Pe", 6.83: "P1"},
+                 shade=[([(0, 6.83), (3.83, 6.83), (3.83, 5.5), (0, 5.5)], "consumer"), ([(0, 5.5), (3.83, 5.5), (3.83, 4.83), (0, 4.83)], "producer")], caption=cap)
     return D("Quantity", "Price", [("D", [(1, 9), (9, 1)], "-"), ("S", [(0.5, 1.5), (8.5, 9.5)], "-"), ("S + tax", [(0.3, 3.3), (6.5, 9.5)], "--")],
              guides=[(4.5, 5.5), (3.5, 6.5)], xt={3.5: "Q1", 4.5: "Qe"}, yt={4.5: "P2", 5.5: "Pe", 6.5: "P1"},
              shade=[([(0, 6.5), (3.5, 6.5), (3.5, 5.5), (0, 5.5)], "consumer"), ([(0, 5.5), (3.5, 5.5), (3.5, 4.5), (0, 4.5)], "producer")], caption=cap)
@@ -75,13 +79,13 @@ def neg_ext_production(cap="Figure: a negative production externality"):
     # MPC: y = x + 1 ; MSC: y = x + 3.5 ; MSB=MPB: y = 10 - x
     return D("Output", "Costs, benefits", [("MPB = MSB", [(1, 9), (9, 1)], "-"), ("MPC", [(0.5, 1.5), (8.5, 9.5)], "-"), ("MSC", [(0.3, 3.8), (6, 9.5)], "-")],
              guides=[(4.5, 5.5), (3.25, 6.75)], xt={3.25: "Q*", 4.5: "Qm"}, yt={5.5: "Pm", 6.75: "P*"},
-             shade=[([(3.25, 6.75), (4.5, 8.0), (4.5, 5.5)], "")], notes=[(5.6, 7.2, "welfare loss")], caption=cap)
+             shade=[([(3.25, 6.75), (4.5, 8.0), (4.5, 5.5)], "")], notes=[(3.4, 9.1, "welfare loss")], arrows=[((3.6, 8.8), (4.05, 7.0))], caption=cap)
 
 
 def pos_ext_consumption(cap="Figure: a positive consumption externality"):
     return D("Output", "Costs, benefits", [("MPC = MSC", [(0.5, 1.5), (8.5, 9.5)], "-"), ("MPB", [(1, 9), (8.5, 1.5)], "-"), ("MSB", [(2.5, 9.5), (9.5, 2.5)], "-")],
-             guides=[(4.5, 5.5), (5.75, 6.75)], xt={4.5: "Qm", 5.75: "Q*"}, yt={5.5: "Pm", 6.75: "P*"},
-             shade=[([(4.5, 5.5), (4.5, 8.0), (5.75, 6.75)], "")], notes=[(3.6, 7.6, "welfare loss")], caption=cap)
+             guides=[(4.5, 5.5), (5.5, 6.5)], xt={4.5: "Qm", 5.5: "Q*"}, yt={5.5: "Pm", 6.5: "P*"},
+             shade=[([(4.5, 5.5), (4.5, 7.5), (5.5, 6.5)], "")], notes=[(2.8, 6.0, "welfare loss")], arrows=[((3.85, 6.0), (4.7, 6.3))], caption=cap)
 
 
 def ppf(cap="Figure: a production possibility frontier"):
@@ -93,14 +97,14 @@ def ppf(cap="Figure: a production possibility frontier"):
 
 def ad_as_shift(curve="AD", right=True, cap=None):
     """AD/SRAS diagram with a shift of AD or SRAS."""
-    ad, sras = [(1.5, 9), (8.5, 2)], [(1.5, 2), (8.5, 9)]
+    ad, sras = [(1, 9), (9, 1)], [(1, 1), (9, 9)]
     curves = [("AD", ad, "-"), ("SRAS", sras, "-")]
     if curve == "AD":
-        curves.append(("AD1", [(2.7, 9.2), (9.6, 2.3)] if right else [(0.5, 7.5), (7.5, 0.5)], "--"))
-        e1 = (5.6, 5.6) if right else (4.0, 4.0)
+        curves.append(("AD1", [(2.5, 9.5), (9.5, 2.5)] if right else [(0.5, 7.5), (7.5, 0.5)], "--"))
+        e1 = (6, 6) if right else (4, 4)
     else:
-        curves.append(("SRAS1", [(0.5, 3.0), (7.0, 9.5)] if not right else [(2.5, 1.0), (9.5, 8.0)], "--"))
-        e1 = (4.0, 6.5) if not right else (6.0, 4.5)
+        curves.append(("SRAS1", [(1, 3), (7.5, 9.5)] if not right else [(2.5, 0.5), (9.5, 7.5)], "--"))
+        e1 = (4, 6) if not right else (6, 4)
     return D("Real output (Y)", "Price level", curves, guides=[(5, 5), e1], xt={5: "Y", e1[0]: "Y1"}, yt={5: "P", e1[1]: "P1"},
              caption=cap or f"Figure: {'an increase' if right else 'a decrease'} in {curve}")
 
@@ -124,14 +128,16 @@ def output_gaps(cap="Figure: actual and trend growth – output gaps"):
 
 
 def costs_sr(cap="Figure: short-run average and marginal cost"):
-    ac = _u(5.5, 4.0, 0.22)
-    mc = [(1.5, 4.6), (2.5, 3.1), (3.5, 2.9), (4.5, 3.4), (5.5, 4.0), (6.5, 5.4), (7.5, 7.4), (8.2, 9.3)]
-    return D("Output", "Costs", [("ATC", ac, "-"), ("MC", mc, "c"), ("AVC", _u(4.4, 2.9, 0.22, x0=1.4, x1=8.4), "--")], caption=cap)
+    # AVC = 2.6 + 0.13(x - 4.4)^2, AFC = 6/x; ATC and MC follow from them, so MC cuts both at their minimum points
+    avc = lambda x: 2.6 + 0.13 * (x - 4.4) ** 2
+    pts = lambda f, a, b: [(round(a + (b - a) * i / 40, 3), round(f(a + (b - a) * i / 40), 3)) for i in range(41)]
+    return D("Output", "Costs", [("ATC", pts(lambda x: avc(x) + 6 / x, 1.1, 9.4), "-"), ("MC", pts(lambda x: avc(x) + 0.26 * x * (x - 4.4), 1.1, 7.2), "-"),
+                                 ("AVC", pts(avc, 1.1, 9.4), "--")], caption=cap)
 
 
 def lrac(cap="Figure: long-run average cost – economies and diseconomies of scale"):
     return D("Output", "Average cost", [("LRAC", _u(5, 3.5, 0.17, x0=0.6, x1=9.6), "-")], guides=[(5, 3.5)], xt={5: "MES"},
-             notes=[(2.2, 3.3, "economies"), (8, 3.3, "diseconomies")], caption=cap)
+             notes=[(2.2, 2.9, "economies"), (8, 2.9, "diseconomies")], caption=cap)
 
 
 def perfect_comp(cap="Figure: a perfectly competitive firm in long-run equilibrium"):
@@ -153,29 +159,31 @@ def monopoly(cap="Figure: a profit-maximising monopolist"):
 def monopolistic_lr(cap="Figure: monopolistic competition in the long run (normal profit)"):
     ar = [(0.5, 8.0), (9.5, 2.6)]
     mr = [(0.5, 7.7), (6.5, 0.5)]
-    ac = _u(5.8, 3.0, 0.2)
-    return D("Output", "Costs, revenue", [("AR", ar, "-"), ("MR", mr, "-"), ("AC", ac, "-")], guides=[(4.0, 5.6)], xt={4.0: "Q"}, yt={5.6: "P = AC"}, caption=cap)
+    # AC is tangent to AR at Q = 4 (both 5.9, slope -0.6), so MC = d(Q x AC)/dQ cuts MR there and cuts AC at its minimum
+    ac = _u(5.8, 5.36, 1 / 6)
+    mc = [(x / 4, round(5.36 + (x / 4 - 5.8) ** 2 / 6 + x / 4 * (x / 4 - 5.8) / 3, 3)) for x in range(6, 30)]
+    return D("Output", "Costs, revenue", [("AR", ar, "-"), ("MR", mr, "-"), ("MC", mc, "-"), ("AC", ac, "-")], guides=[(4.0, 5.9)], xt={4.0: "Q"}, yt={5.9: "P = AC"}, caption=cap)
 
 
 def kinked_demand(cap="Figure: the kinked demand curve"):
-    return D("Output", "Price", [("D (elastic)", [(0.5, 7.2), (5, 6)], "-"), ("D (inelastic)", [(5, 6), (7, 0.6)], "-"),
-                                 ("MR", [(0.5, 7.0), (5, 4.8)], "-"), ("", [(5, 3.4), (6.2, 0.3)], "-"), ("MC", [(2, 2.5), (5, 4.2), (7.5, 7.5)], "c")],
-             guides=[(5, 6)], xt={5: "Q"}, yt={6: "P"}, notes=[(5.4, 4.1, "gap in MR")], caption=cap)
+    return D("Output", "Price", [("D (elastic)", [(0.5, 7.2), (5, 6)], "-"), ("D (inelastic)", [(5, 6), (9.5, 2.4)], "-"),
+                                 ("MR", [(0.5, 7.07), (5, 4.67)], "-"), ("", [(5, 2), (6.1, 0.24)], "-"), ("MC", [(2, 2.5), (5, 4.2), (7.5, 7.5)], "c")],
+             guides=[(5, 6)], xt={5: "Q"}, yt={6: "P"}, notes=[(6.0, 3.2, "gap in MR")], caption=cap)
 
 
 def price_discrimination(cap="Figure: third-degree price discrimination"):
     return D("Output", "Price", [("D (inelastic)", [(0.5, 9.2), (3.5, 3.2)], "-"), ("D (elastic)", [(5.2, 6.0), (9.8, 3.6)], "-"),
-                                 ("MC", [(0.5, 2.5), (9.6, 2.5)], "--")], notes=[(2.2, 8.5, "market A: high price"), (7.6, 6.2, "market B: low price")], caption=cap)
+                                 ("MC", [(0.5, 2.5), (9.6, 2.5)], "--")], notes=[(3.3, 8.5, "market A: high price"), (7.6, 6.2, "market B: low price")], caption=cap)
 
 
 def monopsony(cap="Figure: a monopsony employer in the labour market"):
-    return D("Quantity of labour", "Wage", [("MCL", [(1, 2.5), (5.5, 9.5)], "-"), ("ACL = S", [(1, 2), (9, 7.5)], "-"), ("MRP = D", [(1, 9), (9, 1.5)], "-")],
-             guides=[(3.9, 3.9), (3.9, 7.0), (5.2, 5.0)], xt={3.9: "Qm", 5.2: "Qc"}, yt={3.9: "Wm", 5.0: "Wc"}, caption=cap)
+    return D("Quantity of labour", "Wage", [("MCL", [(1, 2.69), (5.9, 9.42)], "-"), ("ACL = S", [(1, 2), (9, 7.5)], "-"), ("MRP = D", [(1, 9), (9, 1.5)], "-")],
+             guides=[(3.73, 3.88), (3.73, 6.44), (5.31, 4.96)], xt={3.73: "Qm", 5.31: "Qc"}, yt={3.88: "Wm", 4.96: "Wc", 6.44: "MRP"}, caption=cap)
 
 
 def labour_market(cap="Figure: wage determination in a competitive labour market"):
-    return D("Quantity of labour", "Wage rate", [("D = MRP", [(1, 9), (9, 1)], "-"), ("S", [(1, 1.5), (9, 8.5)], "-")], guides=[(5.25, 4.75)],
-             xt={5.25: "Qe"}, yt={4.75: "We"}, caption=cap)
+    return D("Quantity of labour", "Wage rate", [("D = MRP", [(1, 9), (9, 1)], "-"), ("S", [(1, 1.5), (9, 8.5)], "-")], guides=[(5, 5)],
+             xt={5: "Qe"}, yt={5: "We"}, caption=cap)
 
 
 def min_wage(cap="Figure: a national minimum wage above the market wage"):
@@ -196,13 +204,16 @@ def currency(cap="Figure: an appreciation of the pound"):
 
 
 def j_curve(cap="Figure: the J-curve after a depreciation"):
-    pts = [(0.5, 5), (1.5, 5), (2.5, 3.3), (3.5, 2.6), (4.5, 3.4), (6, 5.4), (8, 7.4), (9.5, 8.4)]
-    return D("Time", "Current account balance", [("", pts, "c"), ("", [(0.3, 5), (9.6, 5)], "--")], notes=[(1.6, 5.6, "depreciation")], caption=cap)
+    import math
+    # on the starting balance until the depreciation at t = 1.5, then a dip and a recovery above it from t = 5.7
+    f = lambda t: 5 - 2.4 * math.sin(math.pi * (t - 1.5) / 4.2) if t < 5.7 else 5 + 3 * (1 - math.exp(-0.6 * (t - 5.7)))
+    pts = [(0.3, 5)] + [(1.5 + i / 10, round(f(1.5 + i / 10), 3)) for i in range(81)]
+    return D("Time", "Current account balance", [("", pts, "-"), ("", [(0.3, 5), (9.6, 5)], "--")], notes=[(1.6, 5.6, "depreciation")], caption=cap)
 
 
 def lorenz(cap="Figure: the Lorenz curve (Gini = A / (A + B))"):
     return D("Cumulative % of population", "Cumulative % of income", [("line of equality", [(0, 0), (9.5, 9.5)], "--"),
-             ("Lorenz curve", [(0, 0), (3, 1.0), (5, 2.4), (7, 4.5), (8.5, 6.8), (9.5, 9.5)], "c")], notes=[(5.3, 3.9, "A"), (7.4, 2.2, "B")], caption=cap)
+             ("", [(0, 0), (3, 1.0), (5, 2.4), (7, 4.5), (8.5, 6.8), (9.5, 9.5)], "c")], notes=[(5.3, 3.9, "A"), (7.4, 2.2, "B"), (4.6, 0.7, "Lorenz curve")], caption=cap)
 
 
 def phillips(cap="Figure: the short-run Phillips curve"):

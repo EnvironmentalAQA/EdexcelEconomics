@@ -82,7 +82,7 @@ QUESTIONS = [
        ["Knowledge 1, Application 2, Analysis 1.", "Supply shifts vertically upwards by the tax (24p per litre) (1)", "New equilibrium: higher price, lower quantity (1)",
         "Consumer burden shown (P1 − Pe) larger than producer burden (Pe − P2) because demand is inelastic (1)", "Tax revenue area shown (1)"],
        "The levy is an example of:", ["an ad valorem tax", "a specific tax", "a direct tax", "a progressive tax"], "B", "A fixed amount per unit (24p per litre) is a specific tax.", d=3,
-       msfigs=[dg.indirect_tax("Expected answer: specific tax, larger consumer incidence")]),
+       msfigs=[dg.indirect_tax("Expected answer: specific tax, larger consumer incidence", inelastic=True)]),
     SA("SA-T2", "taxes-subsidies-behaviour", "A government pays a subsidy of £300 per heat pump installed. Before the subsidy 20 000 pumps a year were installed at £9 000; after it, 26 000 at £8 800.",
        "Calculate the total cost of the subsidy to the government and the share of the subsidy received by consumers.",
        ["Application 2, Analysis 2.", "Total cost = £300 × 26 000 (1)", "= £7.8 million (1)", "Consumer gain per unit = £9 000 − £8 800 = £200 (1)", "Consumer share = 200/300 = 66.7% (or £5.2m) (1)"],
