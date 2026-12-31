@@ -206,7 +206,7 @@ NOTES = [
         "**Policies:** expenditure-switching (devaluation, tariffs) and expenditure-reducing (deflationary policy)."],
       keys=[("Marshall–Lerner condition", "Sum of export and import PEDs must exceed 1 for devaluation to improve the trade balance"), ("J-curve", "Short-term worsening of trade balance after depreciation")]),
     D("poverty-inequality", [
-        "**Absolute poverty:** inability to afford basic needs (World Bank line US 2.15 a day). **Relative poverty:** below 60 % of median income.",
+        "**Absolute poverty:** inability to afford basic needs (World Bank line: US&#36;3.00 a day since June 2025, US&#36;2.15 before that). **Relative poverty:** below 60 % of median income.",
         "**Measures of inequality:** Lorenz curve and Gini coefficient (0 = perfect equality, 1 = perfect inequality).",
         "**Causes:** differences in skills, wealth inheritance, discrimination, globalisation, technology, tax and benefit systems.",
         "**Capitalism and inequality:** markets reward differently, but some inequality may provide incentives (Kuznets curve).",

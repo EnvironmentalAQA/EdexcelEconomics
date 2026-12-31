@@ -180,7 +180,7 @@ NOTES = [
                              "International competitiveness: relative unit labour costs, relative export prices; factors – productivity, wages, exchange rates, regulation."],
       [("SPICED", "Strong Pound Imports Cheap Exports Dear"), ("Marshall–Lerner", "Depreciation improves the current account if PEDx + PEDm > 1")],
       ["Mixing up the current and financial accounts.", "Saying a depreciation immediately improves the current account."], [dg.currency(), dg.j_curve()]),
-    N("poverty-inequality", ["Absolute poverty: income too low for basic needs (&#36;2.15 a day). Relative poverty: below 60% of median income.",
+    N("poverty-inequality", ["Absolute poverty: income too low for basic needs (World Bank line: &#36;3.00 a day since June 2025, &#36;2.15 before that). Relative poverty: below 60% of median income.",
                              "Income (a flow) vs wealth (a stock); measures – Lorenz curve and Gini coefficient (0 equal to 1 unequal).",
                              "Causes: unemployment, low wages, skills, tax and benefit systems, inheritance, globalisation and technology.",
                              "Capitalism and inequality: incentives vs fairness; Kuznets curve."],
